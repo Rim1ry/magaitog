@@ -42,12 +42,16 @@ jobs:
           node -e '
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("app.json", "utf8"));
-            const isRootSite = process.env.REPO_NAME.toLowerCase() === ${process.env.OWNER_NAME.toLowerCase()}.github.io;
+            const repo = (process.env.REPO_NAME || "").trim();
+            const owner = (process.env.OWNER_NAME || "").trim();
+            const isRootSite = repo.toLowerCase() === owner.toLowerCase() + ".github.io";
+            cfg.expo = cfg.expo || {};
             cfg.expo.experiments = cfg.expo.experiments || {};
-            if (!isRootSite) {
-              cfg.expo.experiments.baseUrl = "/" + process.env.REPO_NAME;
+            if (!isRootSite && repo) {
+              cfg.expo.experiments.baseUrl = "/" + repo;
             }
             fs.writeFileSync("app.json", JSON.stringify(cfg, null, 2));
+            console.log("Configured baseUrl:", cfg.expo.experiments.baseUrl || "(root)");
           '
 
       - name: Build web bundle
