@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Гид по выставке» — чистовые экраны</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#F4F0E6; --surface:#FBF8F1; --raised:#FFFFFF;
+    --ink:#1C1A17; --ink-2:#4A463F; --ink-3:#726C60;
+    --line:#E2DCCF; --line-2:#CDC5B3;
+    --accent:#A85C2B; --accent-strong:#7E421C; --accent-soft:#F1E2D1;
+    --ok:#5A6E4F; --warn:#8A6519; --danger:#94452F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:#E7E1D4; color:var(--ink);
+    font-family:"Golos Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:48px 24px 96px;
+  }
+  .doc{max-width:1280px;margin:0 auto 44px}
+  .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+  h1.title{font-size:30px;line-height:36px;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+  .lead{max-width:640px;font-size:15px;line-height:1.5;color:var(--ink-2);margin:0 0 22px}
+  .swatches{display:flex;flex-wrap:wrap;gap:18px;margin:0;padding:0;list-style:none}
+  .swatches li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
+  .swatches i{width:22px;height:22px;border-radius:6px;display:block;border:1px solid rgba(28,26,23,.12)}
+  .swatches b{font-weight:500;color:var(--ink-2)}
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,390px);justify-content:center;gap:46px 30px;max-width:1280px;margin:0 auto}
+  .item{margin:0;display:flex;flex-direction:column;gap:12px}
+  figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:9px;align-items:baseline;padding-left:6px}
+  .num{color:var(--ink);font-weight:700}
+  .note{font-size:12px;line-height:1.45;color:var(--ink-3);padding-left:6px;margin:0}
+
+  /* ---- phone ---- */
+  .ph{
+    width:390px;height:844px;flex:none;background:var(--canvas);border-radius:46px;
+    border:1px solid rgba(28,26,23,.10);
+    padding:20px 20px 26px;display:flex;flex-direction:column;gap:14px;
+    position:relative;overflow:hidden;
+    box-shadow:0 24px 48px -34px rgba(28,26,23,.5), inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .status{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;opacity:.72;letter-spacing:.01em;height:20px}
+  .status .right{display:flex;gap:5px;align-items:center}
+  .bar-icon{width:16px;height:10px;border:1.3px solid currentColor;border-radius:3px;opacity:.8}
+  .hdr{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-top:-4px}
+  .hdr .l{display:flex;align-items:center;gap:10px}
+  .hdr .r{display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+  .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-left:-10px;border-radius:12px}
+  .iconbtn:last-child{margin-left:0;margin-right:-10px}
+  .title-sm{font-size:16px;font-weight:600;letter-spacing:-.01em}
+
+  .display{font-size:34px;line-height:38px;font-weight:700;letter-spacing:-.025em;margin:0}
+  .h1{font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .h2{font-size:21px;line-height:26px;font-weight:600;letter-spacing:-.01em;margin:0}
+  .h3{font-size:17px;line-height:23px;font-weight:600;margin:0}
+  .body{font-size:16px;line-height:24px;margin:0}
+  .body-s{font-size:14px;line-height:20px;margin:0}
+  .cap{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.01em;margin:0}
+  .micro{font-size:11px;line-height:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin:0}
+  .ink-2{color:var(--ink-2)} .ink-3{color:var(--ink-3)} .accent-ink{color:var(--accent-strong)}
+
+  .btn{
+    height:52px;border-radius:14px;background:var(--ink);color:var(--surface);
+    font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-.01em;
+  }
+  .btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+  .btn.ghost{background:transparent;color:var(--accent-strong);height:44px;font-size:15px}
+  .cta-wrap{margin-top:auto}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .row{display:flex;align-items:center;gap:12px}
+  .sb{justify-content:space-between}
+
+  .chip{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);
+        display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--ink-2);background:transparent}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+
+  .progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .progress > i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+  .dots{display:flex;gap:5px;align-items:center}
+  .dots i{width:18px;height:3px;border-radius:99px;background:var(--line-2)}
+  .dots i.on{background:var(--accent)}
+
+  .cover{border-radius:18px;overflow:hidden;background:#EFE8D9;aspect-ratio:16/9;position:relative}
+  .cover svg{width:100%;height:100%;display:block}
+
+  .map{flex:1 1 auto;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex}
+  .map svg{width:100%;height:100%;display:block}
+
+  .photo{border-radius:18px;overflow:hidden;background:#EFE8D9;aspect-ratio:4/5;flex:none}
+  .photo svg{width:100%;height:100%;display:block}
+
+  .sheet{
+    margin:auto -20px -26px; padding:18px 20px 30px; background:var(--raised);
+    border-radius:24px 24px 0 0; box-shadow:0 -8px 24px rgba(28,26,23,.06);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .grabber{width:40px;height:4px;border-radius:99px;background:var(--line-2);margin:0 auto 4px}
+
+  .statrow{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+  .statrow:last-child{border-bottom:0}
+  .statrow b{font-weight:600;color:var(--ink)}
+
+  .thumb{border-radius:12px;overflow:hidden;background:#EFE8D9;flex:none}
+  .thumb svg{width:100%;height:100%;display:block}
+
+  .bullet{display:flex;gap:10px;align-items:flex-start}
+  .bullet i{width:6px;height:6px;border-radius:2px;background:var(--accent);margin-top:8px;flex:none}
+
+  @media (max-width:440px){
+    body{padding:24px 12px 64px}
+    .ph{width:calc(100vw - 24px)}
+  }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <p class="kicker">Этап 3 · чистовые экраны · реальные тексты</p>
+  <h1 class="title">«Гид по выставке» — дизайн-система в действии</h1>
+  <p class="lead">Ключевые экраны собраны на текстах из Copy Deck. Палитра, типографика и компоненты — из <code>.stitch/DESIGN.md</code>: тёплая бумага, графит, один охристый акцент.</p>
+  <ul class="swatches">
+    <li><i style="background:#F4F0E6"></i><span><b>Бумага</b> #F4F0E6</span></li>
+    <li><i style="background:#1C1A17"></i><span><b>Графит</b> #1C1A17</span></li>
+    <li><i style="background:#A85C2B"></i><span><b>Охра</b> #A85C2B</span></li>
+    <li><i style="background:#F1E2D1"></i><span><b>Песок</b> #F1E2D1</span></li>
+    <li><i style="background:#5A6E4F"></i><span><b>Мох</b> #5A6E4F</span></li>
+    <li><i style="background:#94452F"></i><span><b>Терракота</b> #94452F</span></li>
+  </ul>
+</header>
+
+<main class="grid">
+
+  <!-- Э1 -->
+  <figure class="item">
+    <figcaption><span class="num">Э1</span> Старт</figcaption>
+    <div class="ph">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+
+      <div class="row" style="gap:10px;margin-top:26px">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--ink)">
+          <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M32 10v44" stroke="currentColor" stroke-width="4"/>
+          <circle cx="32" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="4"/>
+        </svg>
+        <span class="micro" style="letter-spacing:.22em">ФОРМА</span>
+      </div>
+
+      <p class="display" style="margin-top:26px">Что посмотрим<br>сегодня?</p>
+      <p class="body-s ink-3" style="margin-top:-4px">«Тишина форм» · музей «Форма» · 16 работ · 4 зала</p>
+
+      <div class="btn" style="margin-top:22px">Найти выставку</div>
+
+      <div class="card" style="margin-top:6px">
+        <div class="sb row">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p class="micro accent-ink">Продолжить визит</p>
+            <p class="h3" style="margin-top:2px">Тишина форм</p>
+            <p class="body-s ink-3 mono">3 из 12 · 18 минут</p>
+          </div>
+          <div style="width:44px;height:44px;border-radius:999px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7E421C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+        <div class="progress" style="margin-top:14px"><i style="width:25%"></i></div>
+      </div>
+
+      <svg viewBox="0 0 350 170" style="width:100%;margin-top:20px;opacity:.7" aria-hidden="true">
+        <g fill="none" stroke="#D9D0BC" stroke-width="1">
+          <path d="M-10 120 C 60 76, 120 152, 190 112 S 310 80, 360 118"/>
+          <path d="M-10 136 C 60 92, 120 168, 190 128 S 310 96, 360 134"/>
+          <path d="M-10 104 C 60 60, 120 136, 190 96 S 310 64, 360 102"/>
+          <path d="M-10 88 C 60 44, 120 120, 190 80 S 310 48, 360 86"/>
+          <path d="M-10 72 C 60 28, 120 104, 190 64 S 310 32, 360 70"/>
+        </g>
+      </svg>
+
+      <div class="cta-wrap" style="display:flex;flex-direction:column;gap:6px">
+        <p class="cap ink-3">Музей «Форма» · Москва</p>
+        <p class="cap ink-3" style="opacity:.75">Открыто до 21:00 · вход до 20:30</p>
+      </div>
+    </div>
+    <p class="note">Без карточки визита экран остаётся с одним действием — это норма, а не пустота.</p>
+  </figure>
+
+  <!-- Э3 -->
+  <figure class="item">
+    <figcaption><span class="num">Э3</span> Страница выставки</figcaption>
+    <div class="ph">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+      <div class="hdr">
+        <div class="l"><span class="iconbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></div>
+        <div class="r"><span class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></span></div>
+      </div>
+
+      <div class="cover">
+        <svg viewBox="0 0 390 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="390" height="220" fill="#EFE8D9"/>
+          <g fill="none" stroke="#D9D0BC" stroke-width="1">
+            <path d="M-20 150 C 60 96, 130 176, 210 128 S 360 96, 420 140"/>
+            <path d="M-20 168 C 60 114, 130 194, 210 146 S 360 114, 420 158"/>
+            <path d="M-20 132 C 60 78, 130 158, 210 110 S 360 78, 420 122"/>
+            <path d="M-20 186 C 60 132, 130 212, 210 164 S 360 132, 420 176"/>
+            <path d="M-20 114 C 60 60, 130 140, 210 92 S 360 60, 420 104"/>
+            <path d="M-20 96 C 60 42, 130 122, 210 74 S 360 42, 420 86"/>
+          </g>
+          <circle cx="288" cy="82" r="7" fill="#A85C2B"/>
+          <circle cx="288" cy="82" r="15" fill="none" stroke="#A85C2B" stroke-width="1" opacity=".45"/>
+        </svg>
+      </div>
+
+      <p class="h1" style="margin-top:2px">Тишина форм</p>
+      <p class="body-s ink-3 mono">4 зала · 16 работ · 60 минут</p>
+      <p class="h3 ink-2">Скульптура, которая не повышает голос.</p>
+      <p class="body ink-2">16 работ стоят в четырёх залах: гипс и войлок, свинец и дерево, стекло и бетон. Дневной свет идёт сверху и меняется к вечеру, поэтому одна и та же форма выглядит по-разному в зависимости от часа.</p>
+
+      <p class="micro ink-3" style="margin-top:6px">Что вы увидите</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="bullet"><i></i><p class="body-s ink-2">Гипс, войлок, свинец и стекло</p></div>
+        <div class="bullet"><i></i><p class="body-s ink-2">4 зала. 16 работ. Один маршрут.</p></div>
+        <div class="bullet"><i></i><p class="body-s ink-2">Свет, тени и немного пустоты</p></div>
+      </div>
+
+      <div class="cta-wrap"><div class="btn">Настроить посещение</div></div>
+    </div>
+    <p class="note">Обложка — топографический паттерн залов, не фотография: на v1 нет реальных снимков.</p>
+  </figure>
+
+  <!-- Э5 -->
+  <figure class="item">
+    <figcaption><span class="num">Э5</span> Настройка: интересы</figcaption>
+    <div class="ph">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+      <div class="hdr">
+        <div class="l">
+          <span class="iconbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+          <span class="body-s ink-3">Шаг 2 из 3</span>
+        </div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+
+      <p class="h1" style="margin-top:18px">Что вам<br>интересно?</p>
+      <p class="body-s ink-3">Можно выбрать несколько. Маршрут учтёт выбранные темы.</p>
+
+      <div class="chips" style="margin-top:8px">
+        <span class="chip on">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          Скульптура
+        </span>
+        <span class="chip on">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          Свет
+        </span>
+        <span class="chip">Звук</span>
+        <span class="chip">Текст</span>
+        <span class="chip">Интерактив</span>
+        <span class="chip">История</span>
+      </div>
+
+      <p class="body-s accent-ink" style="margin-top:6px;text-decoration:underline;text-underline-offset:3px">Выбрать всё</p>
+
+      <div class="cta-wrap" style="display:flex;flex-direction:column;gap:14px">
+        <p class="body-s ink-2">Скульптура — объём, вес и фактура. Свет — дневной свет, тени и то, как они меняют форму.</p>
+        <div class="btn">Дальше</div>
+      </div>
+    </div>
+    <p class="note">Выбранные чипы не только цветом: галочка + насыщенность рамки.</p>
+  </figure>
+
+  <!-- Э7 -->
+  <figure class="item">
+    <figcaption><span class="num">Э7</span> Маршрут: карта</figcaption>
+    <div class="ph" style="padding-bottom:0">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+      <div class="hdr">
+        <div class="l">
+          <span class="iconbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+          <span class="title-sm">Маршрут</span>
+        </div>
+        <div class="r">
+          <span class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></span>
+          <span class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg></span>
+        </div>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMid meet" aria-label="План выставки">
+          <g fill="#FFFDF8" stroke="#CDC5B3" stroke-width="1">
+            <rect x="8" y="8" width="150" height="122" rx="6"/>
+            <rect x="182" y="8" width="150" height="122" rx="6"/>
+            <rect x="8" y="170" width="150" height="122" rx="6"/>
+            <rect x="182" y="170" width="150" height="122" rx="6"/>
+          </g>
+          <g font-size="9" fill="#726C60" letter-spacing="1.4" font-family="Golos Text, sans-serif">
+            <text x="20" y="26">ЗАЛ 1 · НАЧАЛО</text>
+            <text x="194" y="26">ЗАЛ 2 · МАТЕРИЯ</text>
+            <text x="20" y="188">ЗАЛ 4 · ТИШИНА</text>
+            <text x="194" y="188">ЗАЛ 3 · ДВИЖЕНИЕ</text>
+          </g>
+          <path d="M70 78 L262 78 L262 232 L70 232" fill="none" stroke="#E2DCCF" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+          <g>
+            <circle cx="70" cy="78" r="6" fill="#726C60"/>
+            <circle cx="118" cy="78" r="6" fill="#726C60"/>
+            <circle cx="166" cy="78" r="6" fill="#726C60"/>
+            <circle cx="262" cy="78" r="10" fill="#FBF8F1" stroke="#A85C2B" stroke-width="3"/>
+            <circle cx="262" cy="140" r="5.5" fill="#FBF8F1" stroke="#CDC5B3" stroke-width="2"/>
+            <circle cx="262" cy="232" r="5.5" fill="#FBF8F1" stroke="#CDC5B3" stroke-width="2"/>
+            <circle cx="166" cy="232" r="5.5" fill="#FBF8F1" stroke="#CDC5B3" stroke-width="2"/>
+            <circle cx="70" cy="232" r="5.5" fill="#FBF8F1" stroke="#CDC5B3" stroke-width="2"/>
+          </g>
+          <g>
+            <rect x="196" y="42" width="68" height="20" rx="10" fill="#F1E2D1"/>
+            <text x="230" y="56" font-size="10" fill="#7E421C" text-anchor="middle" font-family="Golos Text, sans-serif">вы здесь</text>
+            <path d="M262 66 L262 76" stroke="#A85C2B" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="sb row">
+          <span class="body-s ink-2">Пройдено <span class="mono">3 из 12</span></span>
+          <span class="cap ink-3">2 зала из 4</span>
+        </div>
+        <div class="progress"><i style="width:25%"></i></div>
+      </div>
+
+      <div class="sheet">
+        <div class="grabber"></div>
+        <div class="sb row" style="align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p class="h2">Дальше: № 5 «Тишина»</p>
+            <p class="body-s ink-3 mono">Зал 2 · 4 минуты</p>
+          </div>
+          <span class="micro ink-3" style="padding-top:4px">№5</span>
+        </div>
+        <div class="btn">Я посмотрел</div>
+        <p class="body-s ink-3" style="text-align:center;text-decoration:underline;text-underline-offset:3px">Пропустить работу</p>
+      </div>
+    </div>
+    <p class="note">Карта отвечает на один вопрос — «куда идти». Всё остальное ушло в нижний лист.</p>
+  </figure>
+
+  <!-- Э9 -->
+  <figure class="item">
+    <figcaption><span class="num">Э9</span> Карточка работы</figcaption>
+    <div class="ph">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+      <div class="hdr">
+        <div class="l">
+          <span class="iconbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
+          <span class="body-s ink-2 mono">№ 5</span>
+        </div>
+        <div class="r">
+          <span class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg></span>
+        </div>
+      </div>
+
+      <div class="photo">
+        <svg viewBox="0 0 340 425" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="340" height="425" fill="#EFE8D9"/>
+          <ellipse cx="170" cy="352" rx="96" ry="14" fill="#1C1A17" opacity=".07"/>
+          <path d="M170 96 C 208 96, 226 132, 224 190 C 222 250, 206 330, 170 340 C 134 330, 118 250, 116 190 C 114 132, 132 96, 170 96 Z" fill="#E2D6BE"/>
+          <path d="M170 96 C 196 96, 212 124, 212 170" fill="none" stroke="#CDBFA2" stroke-width="1.5"/>
+          <path d="M120 214 C 140 208, 198 210, 220 216" fill="none" stroke="#CDBFA2" stroke-width="1.5"/>
+          <ellipse cx="170" cy="206" rx="34" ry="8" fill="#1C1A17" opacity=".05"/>
+        </svg>
+      </div>
+
+      <p class="h1">Тишина</p>
+      <p class="body-s ink-3">Ольга Гринберг, 2019 · гипс, войлок</p>
+      <p class="body ink-2">Гипсовая форма стоит на войлочном основании в центре второго зала. Войлок выступает за края и гасит звук шагов, поэтому рядом с ней слышно собственное дыхание. Обойдите скульптуру по кругу: с одной стороны край острый, с другой — округлый.</p>
+
+      <div class="cta-wrap" style="display:flex;flex-direction:column;gap:8px">
+        <div class="btn">Просмотрено</div>
+        <p class="body-s ink-3" style="text-align:center;text-decoration:underline;text-underline-offset:3px">В избранное</p>
+      </div>
+    </div>
+    <p class="note">Текст — 4 предложения: читается стоя, не требует прокрутки.</p>
+  </figure>
+
+  <!-- Э11 -->
+  <figure class="item">
+    <figcaption><span class="num">Э11</span> Итог визита</figcaption>
+    <div class="ph">
+      <div class="status"><span>9:41</span><span class="right"><span>▮▮▮</span><span class="bar-icon"></span></span></div>
+      <div class="hdr"><div class="l"><span class="micro ink-3">Итог визита</span></div></div>
+
+      <p class="body-s ink-3" style="margin-top:22px">Вы прошли</p>
+      <p class="display" style="margin-top:-2px">9 <span style="font-size:20px;font-weight:500;color:var(--ink-3)">из 12</span></p>
+      <div class="progress" style="height:8px"><i style="width:75%"></i></div>
+      <p class="body ink-2" style="margin-top:12px">Вы прошли 9 из 12. Осталось несколько работ. Можно закончить сейчас или дойти до конца.</p>
+
+      <div class="card" style="margin-top:18px;padding:6px 18px">
+        <div class="statrow"><span>Время</span><b class="mono">52 минуты</b></div>
+        <div class="statrow"><span>Залы</span><b class="mono">2 из 4</b></div>
+        <div class="statrow"><span>Сохранено</span><b class="mono">3 работы</b></div>
+      </div>
+
+      <p class="micro ink-3" style="margin-top:18px">Сохранено</p>
+      <div class="row" style="gap:10px">
+        <div class="thumb" style="width:84px;height:84px">
+          <svg viewBox="0 0 84 84"><rect width="84" height="84" fill="#EFE8D9"/><ellipse cx="42" cy="48" rx="20" ry="28" fill="#E2D6BE"/><ellipse cx="42" cy="74" rx="22" ry="4" fill="#1C1A17" opacity=".06"/></svg>
+        </div>
+        <div class="thumb" style="width:84px;height:84px">
+          <svg viewBox="0 0 84 84"><rect width="84" height="84" fill="#EFE8D9"/><path d="M28 18 L56 18 L52 66 L32 66 Z" fill="#DBCBAE"/></svg>
+        </div>
+        <div class="thumb" style="width:84px;height:84px">
+          <svg viewBox="0 0 84 84"><rect width="84" height="84" fill="#EFE8D9"/><circle cx="42" cy="42" r="20" fill="none" stroke="#CDBFA2" stroke-width="9"/></svg>
+        </div>
+      </div>
+
+      <div class="cta-wrap" style="display:flex;flex-direction:column;gap:8px">
+        <div class="btn">Готово</div>
+        <p class="body-s accent-ink" style="text-align:center;text-decoration:underline;text-underline-offset:3px">Посмотреть избранное</p>
+      </div>
+    </div>
+    <p class="note">Без похвалы-пустышки: только числа и что осталось.</p>
+  </figure>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вайрфреймы — «Гид по выставке» v1</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#7a7a76; --line:#d9d9d5; --paper:#fff; --wash:#f4f4f1;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:44px 28px 90px; background:#e9e9e5; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{max-width:1200px; margin:0 auto 36px}
+  .kicker{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+  h1{font-size:26px; margin:0 0 10px; letter-spacing:-.01em; font-weight:700}
+  .lead{max-width:700px; font-size:14px; line-height:1.55; color:#444; margin:0 0 14px}
+  .legend{display:flex; gap:20px; flex-wrap:wrap; padding:0; margin:0; list-style:none; font-size:12px; color:#555}
+  .legend li{display:flex; align-items:center; gap:7px}
+  .legend i{width:10px; height:10px; border:1px solid #999; display:inline-block}
+  .legend .a{background:#1a1a1a; border-color:#1a1a1a}
+  .legend .b{background:#fff}
+  .legend .c{background:repeating-linear-gradient(45deg,#e3e3df 0 3px,#f4f4f1 3px 6px)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:36px 26px; max-width:1200px; margin:0 auto}
+  .item{margin:0}
+  figcaption{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#5a5a56; margin:0 0 9px; display:flex; align-items:baseline; gap:8px}
+  .num{font-weight:700; color:#1a1a1a; letter-spacing:.02em}
+  .note{font-size:10.5px; color:#6f6f6a; line-height:1.45; margin:9px 0 0; max-width:320px}
+
+  .phone{
+    width:100%; max-width:320px; aspect-ratio:390/800; background:var(--paper);
+    border:1px solid #c7c7c2; border-radius:28px; padding:16px 14px;
+    display:flex; flex-direction:column; gap:10px; overflow:hidden;
+    box-shadow:0 2px 0 rgba(0,0,0,.03);
+  }
+  .status{display:flex; justify-content:space-between; font-size:9px; color:#9a9a95; letter-spacing:.04em}
+  .hdr{display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#333; min-height:18px}
+  .hdr .l{display:flex; align-items:center; gap:8px}
+  .hdr .r{display:flex; align-items:center; gap:10px; color:#4a4a46}
+  .ico{font-size:11px}
+  .ttl{font-weight:600; font-size:11.5px}
+  .h1{font-size:21px; line-height:1.2; font-weight:700; letter-spacing:-.01em; margin:0}
+  .h1.sm{font-size:17px}
+  .h2{font-size:11.5px; font-weight:600; margin:0}
+  .p{font-size:10.5px; line-height:1.5; color:#4a4a46; margin:0}
+  .muted{font-size:10px; color:#8a8a85; margin:0; line-height:1.4}
+  .tiny{font-size:8.5px; color:#9a9a95; letter-spacing:.05em}
+  .btn{display:flex; align-items:center; justify-content:center; height:40px; border-radius:10px; background:#1a1a1a; color:#fff; font-size:11.5px; font-weight:600}
+  .btn.ghost{background:transparent; color:#1a1a1a; border:1px solid #c9c9c4}
+  .link{font-size:9.5px; color:#5f5f5a; text-decoration:underline; text-align:center}
+  .card{border:1px solid var(--line); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:6px}
+  .img{
+    background:repeating-linear-gradient(45deg,#e6e6e1 0 5px,#f5f5f2 5px 10px);
+    border:1px solid #dcdcd7; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:8.5px; color:#8d8d88; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .cover{aspect-ratio:3/2}
+  .sq{aspect-ratio:1/1}
+  .work{aspect-ratio:4/5}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{font-size:10px; padding:8px 11px; border-radius:999px; border:1px solid #cfcfca; color:#333}
+  .chip.on{background:#1a1a1a; border-color:#1a1a1a; color:#fff}
+  .row{display:flex; align-items:center; gap:8px}
+  .sb{justify-content:space-between}
+  .listrow{display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #efefec; font-size:9.5px}
+  .listrow:last-child{border-bottom:0}
+  .listrow .n{width:14px; color:#8a8a85; font-variant-numeric:tabular-nums}
+  .listrow .t{flex:1; display:flex; flex-direction:column; gap:1px; min-width:0}
+  .listrow .d{color:#8a8a85; font-variant-numeric:tabular-nums}
+  .thumb{width:28px; height:28px; border-radius:6px; background:repeating-linear-gradient(45deg,#e6e6e1 0 4px,#f5f5f2 4px 8px); border:1px solid #dcdcd7; flex:none}
+  .bar{height:5px; border-radius:99px; background:#e8e8e4; overflow:hidden}
+  .bar > i{display:block; height:100%; background:#1a1a1a; width:25%}
+  .dots{display:flex; gap:4px}
+  .dots i{width:16px; height:3px; border-radius:99px; background:#e0e0dc}
+  .dots i.on{background:#1a1a1a}
+  .push{margin-top:auto}
+  .sheet{border-top:1px solid #e6e6e2; padding-top:9px; margin-top:auto; display:flex; flex-direction:column; gap:8px}
+  .opt{border:1px solid #d6d6d1; border-radius:12px; padding:11px 12px; font-size:12px; font-weight:600; display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+  .opt.time{flex-direction:row; align-items:center; justify-content:center; padding:14px 12px}
+  .opt.on{border-color:#1a1a1a; border-width:2px}
+  .opt small{display:block; font-weight:400; font-size:9px; color:#7b7b76; margin-top:3px}
+  .opt .mark{font-size:9px; color:#1a1a1a}
+  .seg{display:flex; border:1px solid #d6d6d1; border-radius:9px; overflow:hidden; font-size:9.5px}
+  .seg span{flex:1; text-align:center; padding:6px 0; color:#6d6d68}
+  .seg .on{background:#1a1a1a; color:#fff; font-weight:600}
+  .map{border:1px solid #deded9; border-radius:12px; background:#fbfbf9; padding:5px; flex:1 1 auto; min-height:200px}
+  .map svg{width:100%; height:100%; display:block}
+  .brand{display:flex; align-items:center; gap:7px; font-size:10px; letter-spacing:.18em; font-weight:700}
+  .brand .mark{width:13px; height:13px; background:#1a1a1a}
+  .skel{background:#efefec; border-radius:6px}
+  .skel.line{height:9px}
+  .skel.big{height:120px; border-radius:12px}
+  .emptyico{width:46px; height:46px; border:1.5px dashed #b9b9b3; border-radius:12px; margin:0 auto; display:block}
+  .center{text-align:center}
+  .stack{display:flex; flex-direction:column; gap:7px}
+  .mini{display:flex; gap:7px}
+  .mini .img{flex:1; aspect-ratio:1/1}
+  .mini .img:nth-child(2){margin-top:9px}
+  .mini .img:nth-child(3){margin-top:3px}
+  .callout{border-left:2px solid #1a1a1a; padding:2px 0 2px 9px; font-size:9.5px; color:#4a4a46; line-height:1.45}
+  .hallrow{display:flex; align-items:center; gap:9px; font-size:9.5px; height:22px}
+  .hallrow .name{width:40px; color:#4a4a46}
+  .hallrow .bar{flex:1}
+  .hallrow .val{width:74px; text-align:right; color:#6d6d68; font-size:9px}
+  .pill{font-size:8.5px; letter-spacing:.06em; border:1px solid #cfcfca; border-radius:999px; padding:3px 7px; color:#5f5f5a; text-transform:uppercase}
+  .statrow{display:flex; justify-content:space-between; font-size:9.5px; padding:5px 0; border-bottom:1px solid #efefec; color:#4a4a46}
+  .big{font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <p class="kicker">Этап 2 · Low-Fidelity · без цвета, шрифтов и графики</p>
+  <h1>Вайрфреймы: «Гид по выставке»</h1>
+  <p class="lead">12 экранов и 3 состояния. Пропорция телефона 390 × 844. Чёрное — активные элементы и главное действие, контур — вторичное, штриховка — изображения работ. Всё, что видно здесь, — структура и логика, не стиль.</p>
+  <ul class="legend">
+    <li><i class="a"></i> активное / главное действие</li>
+    <li><i class="b"></i> интерактивный элемент</li>
+    <li><i class="c"></i> изображение</li>
+  </ul>
+</header>
+
+<main class="grid">
+
+  <!-- Э1 -->
+  <figure class="item">
+    <figcaption><span class="num">Э1</span> Старт</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="brand"><span class="mark"></span><span>ФОРМА</span></div>
+      <p class="h1" style="margin-top:14px">Что посмотрим<br>сегодня?</p>
+      <p class="muted">Выставка «Тишина форм» в музее «Форма»</p>
+      <div class="btn" style="margin-top:8px">Найти выставку</div>
+      <div class="card" style="margin-top:6px">
+        <div class="sb row"><span class="h2">Продолжить визит</span><span class="tiny">ЗАЛ 2</span></div>
+        <p class="p">«Тишина форм» · 3 из 12 · 18 минут</p>
+        <div class="bar"><i style="width:25%"></i></div>
+      </div>
+      <p class="muted push">Музей «Форма» · Москва, 12:40</p>
+    </div>
+    <p class="note">Если незавершённого визита нет, блок «Продолжить визит» не рендерится — экран остаётся с одним действием.</p>
+  </figure>
+
+  <!-- Э2 -->
+  <figure class="item">
+    <figcaption><span class="num">Э2</span> Каталог выставок</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ico">‹</span><span class="ttl">Выставки</span></div></div>
+      <div class="card" style="padding:8px">
+        <div class="img cover">обложка выставки</div>
+        <div class="sb row"><span class="h2" style="font-size:13px">Тишина форм</span><span class="pill">Идёт</span></div>
+        <p class="muted">4 зала · 16 работ · 60 минут</p>
+      </div>
+      <div class="listrow" style="padding:8px 0">
+        <div class="thumb"></div>
+        <div class="t"><p class="p" style="color:#1a1a1a;font-weight:600">Плоскость и свет</p><p class="muted">3 зала · 12 работ</p></div>
+        <span class="ico">›</span>
+      </div>
+      <div class="listrow" style="padding:8px 0">
+        <div class="thumb"></div>
+        <div class="t"><p class="p" style="color:#1a1a1a;font-weight:600">Руки</p><p class="muted">2 зала · 9 работ</p></div>
+        <span class="ico">›</span>
+      </div>
+      <p class="muted push">В демо-версии полностью доступна только первая выставка.</p>
+    </div>
+    <p class="note">Каталог нужен не для выбора, а для правдоподобия: «Найти выставку» — реальный шаг из презентации.</p>
+  </figure>
+
+  <!-- Э3 -->
+  <figure class="item">
+    <figcaption><span class="num">Э3</span> Страница выставки</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><span class="ico">‹</span><span class="ico">↗</span></div>
+      <div class="img" style="aspect-ratio:16/9">паттерн залов</div>
+      <p class="h1" style="margin-top:4px">Тишина форм</p>
+      <p class="muted">4 зала · 16 работ · ~60 минут · музей «Форма»</p>
+      <p class="p">Пятнадцать скульптур и одна инсталляция о том, как форма держит тишину: гипс, войлок, дневной свет.</p>
+      <span class="link" style="text-align:left">Ещё</span>
+      <p class="h2" style="margin-top:2px">Что вы увидите</p>
+      <div class="mini">
+        <div class="img">фото</div><div class="img">фото</div><div class="img">фото</div>
+      </div>
+      <div class="btn push">Настроить посещение</div>
+    </div>
+    <p class="note">Описание обрезано тремя строками: читать длинный текст стоя в гардеробе никто не станет.</p>
+  </figure>
+
+  <!-- Э4 -->
+  <figure class="item">
+    <figcaption><span class="num">Э4</span> Настройка: время</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ico">‹</span><span class="ttl">Настройка</span></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <p class="h1" style="margin-top:8px">Сколько у вас<br>времени?</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px">
+        <div class="opt time">30 мин</div>
+        <div class="opt time on">60 мин</div>
+        <div class="opt time">90 мин</div>
+        <div class="opt time">120 мин</div>
+      </div>
+      <p class="muted">Маршрут подстроится под время — обещать всю выставку не станем.</p>
+      <div class="btn push">Дальше</div>
+    </div>
+    <p class="note">Дефолт 60 минут уже выбран: три шага проходятся за три тапа.</p>
+  </figure>
+
+  <!-- Э5 -->
+  <figure class="item">
+    <figcaption><span class="num">Э5</span> Настройка: интересы</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ico">‹</span><span class="ttl">Настройка</span></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+      <p class="h1" style="margin-top:8px">Что вам<br>интересно?</p>
+      <div class="chips" style="margin-top:2px">
+        <span class="chip on">Скульптура</span>
+        <span class="chip on">Свет</span>
+        <span class="chip">Звук</span>
+        <span class="chip">Текст</span>
+        <span class="chip">Интерактив</span>
+        <span class="chip">История</span>
+      </div>
+      <p class="muted">Можно выбрать несколько</p>
+      <span class="link" style="text-align:left">Выбрать всё</span>
+      <div class="btn push">Дальше</div>
+    </div>
+    <p class="note">По умолчанию выбраны все интересы — пользователь может ничего не трогать.</p>
+  </figure>
+
+  <!-- Э6 -->
+  <figure class="item">
+    <figcaption><span class="num">Э6</span> Настройка: темп</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ico">‹</span><span class="ttl">Настройка</span></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+      <p class="h1" style="margin-top:8px">Какой темп<br>вам ближе?</p>
+      <div class="stack" style="margin-top:2px">
+        <div class="opt">Быстрый<small>2 минуты на работу</small></div>
+        <div class="opt on">Спокойный<small>4 минуты на работу</small></div>
+        <div class="opt">Вдумчивый<small>7 минут на работу</small></div>
+      </div>
+      <p class="muted">Итог: 12 работ · примерно 58 минут</p>
+      <div class="btn push">Построить маршрут</div>
+    </div>
+    <p class="note">Расшифровка «минут на работу» снимает главный вопрос: что значит «спокойный темп».</p>
+  </figure>
+
+  <!-- Э7 -->
+  <figure class="item">
+    <figcaption><span class="num">Э7</span> Маршрут: карта</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ico">‹</span><span class="ttl">Маршрут</span></div>
+        <div class="r"><span class="ico">☆</span><span class="ico">▦</span><span class="ico">✓</span></div>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 300 250" preserveAspectRatio="xMidYMid meet" aria-label="План выставки">
+          <g fill="#fff" stroke="#c4c4be" stroke-width="1">
+            <rect x="12" y="12" width="126" height="100" rx="3"/>
+            <rect x="162" y="12" width="126" height="100" rx="3"/>
+            <rect x="12" y="146" width="126" height="92" rx="3"/>
+            <rect x="162" y="146" width="126" height="92" rx="3"/>
+          </g>
+          <g font-size="8" fill="#9a9a95" letter-spacing="1.2">
+            <text x="22" y="26">ЗАЛ 1</text>
+            <text x="172" y="26">ЗАЛ 2</text>
+            <text x="22" y="160">ЗАЛ 4</text>
+            <text x="172" y="160">ЗАЛ 3</text>
+          </g>
+          <path d="M62 66 L215 66 L215 190 L62 190" fill="none" stroke="#c9c9c3" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <g>
+            <circle cx="62" cy="66" r="5.5" fill="#bdbdb7" stroke="#bdbdb7"/>
+            <circle cx="104" cy="66" r="5.5" fill="#bdbdb7" stroke="#bdbdb7"/>
+            <circle cx="215" cy="66" r="7" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/>
+            <circle cx="215" cy="120" r="4.5" fill="#fff" stroke="#c4c4be" stroke-width="1.5"/>
+            <circle cx="215" cy="190" r="4.5" fill="#fff" stroke="#c4c4be" stroke-width="1.5"/>
+            <circle cx="140" cy="190" r="4.5" fill="#fff" stroke="#c4c4be" stroke-width="1.5"/>
+            <circle cx="62" cy="190" r="4.5" fill="#fff" stroke="#c4c4be" stroke-width="1.5"/>
+          </g>
+          <g font-size="7" fill="#6d6d68">
+            <text x="130" y="50">вы здесь</text>
+          </g>
+        </svg>
+      </div>
+      <div class="sb row" style="margin-top:2px">
+        <span class="muted">Пройдено 3 из 12</span>
+        <span class="tiny">2 ЗАЛА ИЗ 4</span>
+      </div>
+      <div class="bar"><i style="width:25%"></i></div>
+      <div class="sheet">
+        <div class="sb row"><span class="h2">Дальше: № 5 «Тишина»</span><span class="tiny">№5</span></div>
+        <p class="muted">Зал 2 · 4 минуты · вы у входа в зал</p>
+        <div class="btn">Я посмотрел</div>
+        <span class="link">Пропустить работу</span>
+      </div>
+    </div>
+    <p class="note">Акцентная точка — следующая работа. Карта 55% высоты, действия — в нижнем листе под большой палец.</p>
+  </figure>
+
+  <!-- Э8 -->
+  <figure class="item">
+    <figcaption><span class="num">Э8</span> Маршрут: список</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ico">‹</span><span class="ttl">Маршрут</span></div>
+        <div class="r"><span class="ico">✓</span></div>
+      </div>
+      <div class="seg"><span>Карта</span><span class="on">Список</span></div>
+      <div class="listrow"><span class="n">1</span><div class="t">Начало<small class="muted">Зал 1 · просмотрено</small></div><span class="d">4 мин</span></div>
+      <div class="listrow"><span class="n">2</span><div class="t">Слепок<small class="muted">Зал 1 · просмотрено</small></div><span class="d">5 мин</span></div>
+      <div class="listrow"><span class="n">3</span><div class="t">Порог<small class="muted">Зал 1 · просмотрено</small></div><span class="d">4 мин</span></div>
+      <div class="listrow"><span class="n">4</span><div class="t" style="font-weight:600">Дыхание<small class="muted">Зал 2 · следующая</small></div><span class="d">6 мин</span></div>
+      <div class="listrow"><span class="n">5</span><div class="t">Тишина<small class="muted">Зал 2</small></div><span class="d">4 мин</span></div>
+      <div class="listrow"><span class="n">6</span><div class="t">Сдвиг<small class="muted">Зал 2</small></div><span class="d">6 мин</span></div>
+      <div class="sheet" style="border-top:1px solid #efefec;padding-top:8px">
+        <p class="muted">12 работ · примерно 58 минут</p>
+        <div class="btn ghost">+ Добавить работу</div>
+      </div>
+    </div>
+    <p class="note">Сегмент Карта/Список — переключение внутри одного экрана, позиция CTA не меняется.</p>
+  </figure>
+
+  <!-- Э9 -->
+  <figure class="item">
+    <figcaption><span class="num">Э9</span> Карточка экспоната</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr">
+        <div class="l"><span class="ttl">№ 5</span></div>
+        <div class="r"><span class="ico">☆</span></div>
+      </div>
+      <div class="img work">фото работы</div>
+      <p class="h1 sm" style="margin-top:2px">Тишина</p>
+      <p class="muted">Ольга Гринберг, 2019 · гипс, войлок</p>
+      <p class="p">Работа стоит в углу так, что сначала видна её тень. Гипс сохнет медленно, войлок гасит звук шагов — поэтому в этом зале все говорят шёпотом.</p>
+      <div class="btn push">Просмотрено</div>
+      <span class="link">В избранное</span>
+    </div>
+    <p class="note">Главное действие — «Просмотрено»; избранное вторично и всегда доступно.</p>
+  </figure>
+
+  <!-- Э10 -->
+  <figure class="item">
+    <figcaption><span class="num">Э10</span> Избранное</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ico">‹</span><span class="ttl">Избранное</span></div></div>
+      <p class="muted">Сохраняется на устройстве — доступно и после визита</p>
+      <div class="listrow"><div class="thumb"></div><div class="t"><p class="p" style="color:#1a1a1a">Тишина</p><p class="muted">Зал 2 · Ольга Гринберг</p></div><span class="ico">☆</span></div>
+      <div class="listrow"><div class="thumb"></div><div class="t"><p class="p" style="color:#1a1a1a">Сдвиг</p><p class="muted">Зал 3 · Пётр Ким</p></div><span class="ico">☆</span></div>
+      <div class="listrow"><div class="thumb"></div><div class="t"><p class="p" style="color:#1a1a1a">Порог</p><p class="muted">Зал 1 · Анна Рей</p></div><span class="ico">☆</span></div>
+      <div class="btn ghost push">К маршруту</div>
+    </div>
+    <p class="note">Пустое состояние — С2: пиктограмма, пояснение и кнопка «К маршруту». Тупиков нет.</p>
+  </figure>
+
+  <!-- Э11 -->
+  <figure class="item">
+    <figcaption><span class="num">Э11</span> Итог посещения</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ttl">Итог визита</span></div></div>
+      <p class="muted" style="margin-top:8px">Вы прошли</p>
+      <p class="big">9 <span style="font-size:14px;color:#8a8a85">из 12</span></p>
+      <div class="bar" style="height:7px"><i style="width:75%"></i></div>
+      <div class="statrow" style="margin-top:4px"><span>Время в пути</span><span>52 минуты</span></div>
+      <div class="statrow"><span>Зайдено залов</span><span>2 из 4</span></div>
+      <div class="statrow"><span>Сохранено</span><span>3 работы</span></div>
+      <p class="muted" style="margin-top:2px">Осталось: «Сдвиг», «Слепок», «Дыхание»</p>
+      <div class="row" style="gap:6px;margin-top:2px">
+        <div class="img sq" style="width:52px"></div>
+        <div class="img sq" style="width:52px"></div>
+        <div class="img sq" style="width:52px"></div>
+      </div>
+      <div class="btn push">Готово</div>
+      <span class="link">Посмотреть избранное</span>
+    </div>
+    <p class="note">Итог честный: не «вы всё успели», а «9 из 12» — это снимает ощущение провала.</p>
+  </figure>
+
+  <!-- Э12 -->
+  <figure class="item">
+    <figcaption><span class="num">Э12</span> Загруженность залов</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ico">‹</span><span class="ttl">Загруженность</span></div><span class="tiny">ОБНОВЛЕНО</span></div>
+      <div style="margin-top:6px">
+        <div class="hallrow"><span class="name">Зал 1</span><div class="bar"><i style="width:20%"></i></div><span class="val">свободно</span></div>
+        <div class="hallrow"><span class="name">Зал 2</span><div class="bar"><i style="width:55%"></i></div><span class="val">плотно</span></div>
+        <div class="hallrow"><span class="name">Зал 3</span><div class="bar"><i style="width:88%"></i></div><span class="val">переполнено</span></div>
+        <div class="hallrow"><span class="name">Зал 4</span><div class="bar"><i style="width:15%"></i></div><span class="val">свободно</span></div>
+      </div>
+      <div class="callout" style="margin-top:6px">В зале 3 сейчас теснее всего. Можно обойти его и вернуться позже — маршрут перестроится от текущей работы.</div>
+      <p class="muted">Пройденные работы не меняются.</p>
+      <div class="btn push">Альтернативный маршрут</div>
+    </div>
+    <p class="note">Загруженность — не самоцель, а повод перестроить маршрут. Поэтому CTA здесь главный.</p>
+  </figure>
+
+  <!-- С1 -->
+  <figure class="item">
+    <figcaption><span class="num">С1</span> Состояние: загрузка</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="skel line" style="width:40%"></div>
+      <div class="skel big" style="margin-top:4px"></div>
+      <div class="skel line" style="width:70%"></div>
+      <div class="skel line" style="width:45%"></div>
+      <div class="skel line" style="width:85%"></div>
+      <div class="skel big" style="height:60px"></div>
+      <div class="skel line" style="width:60%"></div>
+    </div>
+    <p class="note">Скелетоны под точную форму контента, максимум 400 мс. Спиннеров нет.</p>
+  </figure>
+
+  <!-- С2 -->
+  <figure class="item">
+    <figcaption><span class="num">С2</span> Состояние: пусто</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ico">‹</span><span class="ttl">Избранное</span></div></div>
+      <div class="center" style="margin-top:46px">
+        <span class="emptyico"></span>
+        <p class="h2" style="margin-top:14px">Пока здесь пусто</p>
+        <p class="muted" style="margin-top:6px">Сохраняйте работы, чтобы вернуться<br>к ним после визита</p>
+      </div>
+      <div class="btn ghost push">К маршруту</div>
+    </div>
+    <p class="note">Второй случай С2 — «под интересы работ не нашлось»: вместо пустого маршрута предлагаем изменить интересы.</p>
+  </figure>
+
+  <!-- С3 -->
+  <figure class="item">
+    <figcaption><span class="num">С3</span> Состояние: ошибка</figcaption>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="hdr"><div class="l"><span class="ico">‹</span><span class="ttl">Карточка</span></div></div>
+      <div class="center" style="margin-top:52px">
+        <span class="emptyico" style="border-style:solid"></span>
+        <p class="h2" style="margin-top:14px">Работа недоступна</p>
+        <p class="muted" style="margin-top:6px">Экспонат на реставрации. Мы убрали его<br>из маршрута, остальное без изменений.</p>
+      </div>
+      <div class="btn push">Продолжить</div>
+    </div>
+    <p class="note">Сетевых ошибок в v1 нет: контент локальный, офлайн — штатный режим.</p>
+  </figure>
+
+</main>
+</body>
+</html>
